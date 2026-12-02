@@ -291,6 +291,13 @@
     .swatch { grid-column: span 2; min-height: 92px; padding: 10px 8px; }
     .swatch:nth-child(-n+2) { grid-column: span 3; }
   }
+  /* «Связаться» на телефоне: рамка ближе к краю, текст и кнопки целиком внутри неё */
+  @media (max-width: 600px) {
+    .cta .frame-lines { inset: 12px; border-radius: 14px; }
+    .cta .frame-lines::before { top: 34px; }
+    .cta .wrap { padding: 0 28px; }
+    .cta h2 { font-size: clamp(26px, 7.4vw, 34px); }
+  }
 </style>
 </head>
 <body>
