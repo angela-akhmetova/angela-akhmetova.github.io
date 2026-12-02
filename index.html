@@ -21,10 +21,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Палитра с 02.12.2026: морская волна + мёд + молочный. Имена переменных остались прежними (navy = морская волна, apricot = мёд) */
   :root {
-    --navy: #1F3A5F; --navy-2: #27466F; --navy-deep: #172C49;
-    --apricot: #F2A97E; --apricot-dark: #A8532A; --apricot-soft: #F6D2BC;
-    --milk: #F8F2EA; --paper: #FFFDF9; --line: #E2DCD6; --ink: #1F3A5F; --muted: #5A6B80;
+    --navy: #123F46; --navy-2: #1A4E56; --navy-deep: #0C2D32;
+    --apricot: #E9BE62; --apricot-dark: #8A5A10; --apricot-soft: #F3DFA9;
+    --milk: #F6F1E7; --paper: #FFFDF9; --line: #E2DCD6; --ink: #123F46; --muted: #4F6467;
     --radius: 14px; --wrap: 1120px;
   }
   * { box-sizing: border-box; }
@@ -42,7 +43,7 @@
   section { padding: 96px 0; }
 
   /* Навигация */
-  .nav { position: sticky; top: 0; z-index: 10; background: rgba(31, 58, 95, 0.96); backdrop-filter: saturate(140%) blur(6px); }
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(18, 63, 70, 0.96); backdrop-filter: saturate(140%) blur(6px); }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--milk); font-weight: 800; }
   .brand-mark { width: 30px; height: 30px; border-radius: 7px; background: var(--apricot); color: var(--navy); display: grid; place-items: center; font-size: 18px; }
@@ -55,11 +56,11 @@
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0) scale(0.98); }
   .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px var(--apricot); }
-  /* Подсветка: кнопка мягко светится абрикосовым, при наведении — ярче */
-  .btn-primary { background: var(--apricot); color: var(--navy); box-shadow: 0 0 0 0 rgba(242, 169, 126, 0), 0 6px 22px rgba(242, 169, 126, 0.35); }
-  .btn-primary:hover { background: #F5B892; box-shadow: 0 0 0 5px rgba(242, 169, 126, 0.22), 0 10px 34px rgba(242, 169, 126, 0.6); }
-  .btn-ghost { border: 1.5px solid rgba(248, 242, 234, 0.45); color: var(--milk); box-shadow: 0 0 18px rgba(248, 242, 234, 0.08); }
-  .btn-ghost:hover { border-color: var(--apricot); color: var(--apricot); box-shadow: 0 0 0 4px rgba(242, 169, 126, 0.14), 0 0 26px rgba(242, 169, 126, 0.35); }
+  /* Подсветка: кнопка мягко светится медовым, при наведении — ярче */
+  .btn-primary { background: var(--apricot); color: var(--navy); box-shadow: 0 0 0 0 rgba(233, 190, 98, 0), 0 6px 22px rgba(233, 190, 98, 0.35); }
+  .btn-primary:hover { background: #F0CB7E; box-shadow: 0 0 0 5px rgba(233, 190, 98, 0.22), 0 10px 34px rgba(233, 190, 98, 0.6); }
+  .btn-ghost { border: 1.5px solid rgba(246, 241, 231, 0.45); color: var(--milk); box-shadow: 0 0 18px rgba(246, 241, 231, 0.08); }
+  .btn-ghost:hover { border-color: var(--apricot); color: var(--apricot); box-shadow: 0 0 0 4px rgba(233, 190, 98, 0.14), 0 0 26px rgba(233, 190, 98, 0.35); }
   .btn svg { width: 18px; height: 18px; }
 
   /* Первый экран */
@@ -73,17 +74,17 @@
   .hero .bio { margin-top: 16px; max-width: 560px; color: var(--milk); }
   /* На узком экране «А» заходит под текст: блик мягче, чтобы текст оставался читаемым */
   @media (max-width: 1240px) {
-    #heroShine stop:nth-child(2) { stop-opacity: 0.14; }
-    #heroShine stop:nth-child(3) { stop-opacity: 0.06; }
+    #heroShine stop:nth-child(2) { stop-opacity: 0.22; }
+    #heroShine stop:nth-child(3) { stop-opacity: 0.09; }
   }
   .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 
   /* Услуги */
   .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 48px; }
   /* Карточки услуг подсвечены: тёплое свечение по контуру, при наведении карточка приподнимается и светится ярче */
-  .service { position: relative; background: var(--paper); border: 1px solid #EBD9CB; border-radius: var(--radius); padding: 28px 26px; box-shadow: 0 0 0 4px rgba(242, 169, 126, 0.10), 0 10px 30px rgba(242, 169, 126, 0.22); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+  .service { position: relative; background: var(--paper); border: 1px solid #EADFC4; border-radius: var(--radius); padding: 28px 26px; box-shadow: 0 0 0 4px rgba(233, 190, 98, 0.10), 0 10px 30px rgba(233, 190, 98, 0.22); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
   .service::before { content: ""; position: absolute; left: 26px; right: 26px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--apricot); }
-  .service:hover { transform: translateY(-4px); border-color: var(--apricot); box-shadow: 0 0 0 5px rgba(242, 169, 126, 0.20), 0 16px 40px rgba(242, 169, 126, 0.40); }
+  .service:hover { transform: translateY(-4px); border-color: var(--apricot); box-shadow: 0 0 0 5px rgba(233, 190, 98, 0.20), 0 16px 40px rgba(233, 190, 98, 0.40); }
   .service-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; margin-bottom: 20px; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--apricot); }
   .service-icon svg { width: 22px; height: 22px; stroke: var(--milk); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .service p { color: var(--muted); margin-top: 8px; font-size: 16px; }
@@ -100,16 +101,16 @@
   .works { background: var(--paper); }
   .case-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; margin-top: 48px; align-items: start; }
   /* Паспорт кейса — тёмно-синяя панель, чтобы не сливалась с историей */
-  .case-meta { margin: 0; background: var(--navy); color: var(--milk); border-radius: var(--radius); padding: 10px 28px 26px; box-shadow: 0 16px 40px rgba(31, 58, 95, 0.22); }
-  .case-meta > div { padding: 16px 0; border-top: 1px solid rgba(248, 242, 234, 0.14); }
+  .case-meta { margin: 0; background: var(--navy); color: var(--milk); border-radius: var(--radius); padding: 10px 28px 26px; box-shadow: 0 16px 40px rgba(18, 63, 70, 0.22); }
+  .case-meta > div { padding: 16px 0; border-top: 1px solid rgba(246, 241, 231, 0.14); }
   .case-meta > div:first-child { border-top: 0; }
   .case-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--apricot); }
   .case-meta dd { margin: 4px 0 0; font-weight: 500; }
-  /* «Что сделано» — каждый блок светится абрикосовым */
+  /* «Что сделано» — каждый блок светится медовым */
   .case-meta .tag-list { gap: 10px; margin-top: 12px; }
-  .case-meta .tag { background: #FBE2D2; border: 1px solid var(--apricot); color: var(--navy); font-weight: 500; padding: 6px 13px; box-shadow: 0 0 0 3px rgba(242, 169, 126, 0.16), 0 0 16px rgba(242, 169, 126, 0.45); transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
+  .case-meta .tag { background: #FAEBC4; border: 1px solid var(--apricot); color: var(--navy); font-weight: 500; padding: 6px 13px; box-shadow: 0 0 0 3px rgba(233, 190, 98, 0.16), 0 0 16px rgba(233, 190, 98, 0.45); transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
   .case-meta a.tag { text-decoration: none; cursor: pointer; }
-  .case-meta .tag:hover { background: var(--apricot); transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(242, 169, 126, 0.28), 0 0 24px rgba(242, 169, 126, 0.7); }
+  .case-meta .tag:hover { background: var(--apricot); transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(233, 190, 98, 0.28), 0 0 24px rgba(233, 190, 98, 0.7); }
   /* Задача, идея, результат — отдельные карточки */
   .case-story { display: grid; gap: 14px; }
   .case-story > div { background: var(--milk); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
@@ -129,10 +130,10 @@
   .g-half { grid-column: span 6; }
   .g-7 { grid-column: span 7; }
   .g-5 { grid-column: span 5; }
-  /* Переход из «что сделано»: работа встаёт под меню и на секунду вспыхивает абрикосовым */
+  /* Переход из «что сделано»: работа встаёт под меню и на секунду вспыхивает медовым */
   .gallery figure[id] { scroll-margin-top: 90px; }
   .gallery figure.flash .frame { animation: flash 1.6s ease; }
-  @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(242, 169, 126, 0); } 25% { box-shadow: 0 0 0 6px rgba(242, 169, 126, 0.55), 0 0 40px rgba(242, 169, 126, 0.6); } }
+  @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(233, 190, 98, 0); } 25% { box-shadow: 0 0 0 6px rgba(233, 190, 98, 0.55), 0 0 40px rgba(233, 190, 98, 0.6); } }
 
   .highlights { display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 22px 12px; padding: 28px 20px; background: var(--milk); height: 304px; }
   .hl { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; }
@@ -151,10 +152,10 @@
   .palette { display: grid; grid-template-columns: 2fr 1.4fr 1.4fr 1fr 1fr; aspect-ratio: 7 / 3; }
   .swatch { display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.4; }
   .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px; background: var(--milk); }
-  .two-up img { border-radius: 4px; box-shadow: 0 6px 18px rgba(31, 58, 95, 0.12); }
+  .two-up img { border-radius: 4px; box-shadow: 0 6px 18px rgba(18, 63, 70, 0.12); }
   /* Карусель: на компьютере все 5 слайдов в ряд, на телефоне — листается пальцем */
   .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 14px; background: var(--milk); }
-  .strip img { width: 100%; border-radius: 4px; box-shadow: 0 6px 18px rgba(31, 58, 95, 0.12); }
+  .strip img { width: 100%; border-radius: 4px; box-shadow: 0 6px 18px rgba(18, 63, 70, 0.12); }
   .square-box { position: relative; aspect-ratio: 1 / 1; background: var(--milk); }
   .square-box img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; }
   .strip::-webkit-scrollbar { height: 6px; }
@@ -162,10 +163,10 @@
 
   .note-box { grid-column: span 12; background: var(--navy); color: var(--milk); border-radius: var(--radius); padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; }
   .note-box b { color: var(--apricot); font-weight: 800; font-size: 28px; display: block; line-height: 1.1; }
-  .note-box span { font-size: 15px; color: rgba(248, 242, 234, 0.8); }
+  .note-box span { font-size: 15px; color: rgba(246, 241, 231, 0.8); }
 
   /* Отзыв клиента */
-  .review { grid-column: span 12; position: relative; background: var(--paper); border: 1px solid #EBD9CB; border-radius: var(--radius); padding: 40px 44px 34px 96px; box-shadow: 0 0 0 4px rgba(242, 169, 126, 0.10), 0 12px 32px rgba(242, 169, 126, 0.20); }
+  .review { grid-column: span 12; position: relative; background: var(--paper); border: 1px solid #EADFC4; border-radius: var(--radius); padding: 40px 44px 34px 96px; box-shadow: 0 0 0 4px rgba(233, 190, 98, 0.10), 0 12px 32px rgba(233, 190, 98, 0.20); }
   .review::before { content: "«"; position: absolute; left: 30px; top: 6px; font-size: 110px; line-height: 1; font-weight: 800; color: var(--apricot); }
   .review blockquote { margin: 0; font-size: 20px; line-height: 1.6; font-weight: 500; }
   .gallery .review-who { display: flex; align-items: center; gap: 14px; margin-top: 24px; font-size: 17px; color: var(--ink); }
@@ -183,13 +184,13 @@
   .site-case.reverse .site-shots { order: 2; }
   .site-shots { position: relative; padding-bottom: 40px; }
   .site-shots .frame img { width: 100%; }
-  .site-phone { position: absolute; right: -18px; bottom: 0; width: 24%; border-radius: 22px; border: 6px solid var(--navy); background: var(--navy); overflow: hidden; box-shadow: 0 18px 40px rgba(31, 58, 95, 0.28); }
+  .site-phone { position: absolute; right: -18px; bottom: 0; width: 24%; border-radius: 22px; border: 6px solid var(--navy); background: var(--navy); overflow: hidden; box-shadow: 0 18px 40px rgba(18, 63, 70, 0.28); }
   .site-case.reverse .site-phone { right: auto; left: -18px; }
   .site-phone img { width: 100%; border-radius: 16px; }
   .site-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; width: 74%; }
   .site-case.reverse .site-thumbs { margin-left: auto; }
   .site-thumbs img { border-radius: 8px; border: 1px solid var(--line); }
-  .site-info .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #E3EAF3; color: var(--navy); }
+  .site-info .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 5px 12px; border-radius: 999px; background: #DDEBEA; color: var(--navy); }
   .site-info h3 { font-size: 30px; margin-top: 14px; }
   .site-info .sub { color: var(--muted); margin-top: 6px; font-size: 18px; }
   .site-info dl { margin: 22px 0 0; display: grid; gap: 14px; }
@@ -197,7 +198,7 @@
   .site-info dd { margin: 4px 0 0; }
   .site-info .tag-list { margin-top: 22px; gap: 10px; }
   /* Плашки «дизайн, тексты, вёрстка…» — тёмно-синие, чтобы не сливались с текстом */
-  .site-info .tag { background: var(--navy); border-color: var(--navy); color: var(--apricot); font-weight: 500; padding: 6px 13px; box-shadow: 0 0 0 3px rgba(242, 169, 126, 0.22), 0 4px 14px rgba(242, 169, 126, 0.35); }
+  .site-info .tag { background: var(--navy); border-color: var(--navy); color: var(--apricot); font-weight: 500; padding: 6px 13px; box-shadow: 0 0 0 3px rgba(233, 190, 98, 0.22), 0 4px 14px rgba(233, 190, 98, 0.35); }
   .site-info .btn { margin-top: 26px; }
   .site-info .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
   @media (max-width: 860px) {
@@ -211,7 +212,7 @@
 
   /* Своя визитка */
   .own { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
-  .bc { width: 100%; aspect-ratio: 9 / 5; border-radius: 8px; position: relative; overflow: hidden; container-type: inline-size; box-shadow: 0 14px 34px rgba(31, 58, 95, 0.18); }
+  .bc { width: 100%; aspect-ratio: 9 / 5; border-radius: 8px; position: relative; overflow: hidden; container-type: inline-size; box-shadow: 0 14px 34px rgba(18, 63, 70, 0.18); }
   .bc + .bc { margin-top: 18px; }
   .bc-front { background: var(--navy); }
   .bc-back { background: var(--milk); border: 1px solid var(--line); }
@@ -239,23 +240,23 @@
   .skill-group .tag-list { margin-top: 12px; }
   .sg-design { background: var(--navy); color: var(--milk); }
   .sg-design h3 { color: var(--apricot); }
-  .sg-design .tag { background: rgba(248, 242, 234, 0.08); border-color: rgba(248, 242, 234, 0.28); color: var(--milk); }
-  .sg-tools { background: #FBE2D2; }
-  .sg-tools h3 { color: #95461F; }
-  .sg-tools .tag { background: var(--paper); border-color: var(--apricot); color: var(--navy); }
-  .sg-print { background: #E3EAF3; }
+  .sg-design .tag { background: rgba(233, 190, 98, 0.16); border-color: rgba(233, 190, 98, 0.75); color: var(--milk); font-weight: 500; box-shadow: 0 0 0 3px rgba(233, 190, 98, 0.10), 0 0 14px rgba(233, 190, 98, 0.28); }
+  .sg-tools { background: #FAEBC4; }
+  .sg-tools h3 { color: #7A5212; }
+  .sg-tools .tag { background: var(--apricot); border-color: #C99A3A; color: var(--navy); font-weight: 500; box-shadow: 0 0 0 3px rgba(233, 190, 98, 0.25), 0 4px 12px rgba(138, 90, 16, 0.22); }
+  .sg-print { background: #DDEBEA; }
   .sg-print h3 { color: var(--navy); }
-  .sg-print .tag { background: var(--paper); border-color: #B7C6D9; color: var(--navy); }
+  .sg-print .tag { background: var(--paper); border-color: var(--navy-2); color: var(--navy); font-weight: 500; box-shadow: 0 0 0 3px rgba(26, 78, 86, 0.14), 0 4px 12px rgba(18, 63, 70, 0.20); }
 
   /* Связь */
   .cta { background: var(--navy); color: var(--milk); text-align: center; position: relative; overflow: hidden; }
   .cta h2 { font-size: clamp(34px, 5vw, 56px); }
-  .cta p { margin: 18px auto 0; max-width: 520px; color: rgba(248, 242, 234, 0.8); }
+  .cta p { margin: 18px auto 0; max-width: 520px; color: rgba(246, 241, 231, 0.8); }
   .cta .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
-  .cta .frame-lines { position: absolute; inset: 28px; border: 1.5px solid rgba(248, 242, 234, 0.12); border-radius: 18px; pointer-events: none; }
-  .cta .frame-lines::before { content: ""; position: absolute; left: 0; right: 0; top: 40px; height: 1.5px; background: rgba(248, 242, 234, 0.12); }
+  .cta .frame-lines { position: absolute; inset: 28px; border: 1.5px solid rgba(246, 241, 231, 0.12); border-radius: 18px; pointer-events: none; }
+  .cta .frame-lines::before { content: ""; position: absolute; left: 0; right: 0; top: 40px; height: 1.5px; background: rgba(246, 241, 231, 0.12); }
 
-  footer { background: var(--navy-deep); color: rgba(248, 242, 234, 0.7); font-size: 14px; padding: 26px 0; }
+  footer { background: var(--navy-deep); color: rgba(246, 241, 231, 0.7); font-size: 14px; padding: 26px 0; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
   /* Плавное появление */
@@ -312,12 +313,12 @@
     <defs>
       <linearGradient id="heroShine" class="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="330" y2="230" data-center="70" data-range="220">
         <stop offset="0.36" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="0.47" stop-color="#FFFFFF" stop-opacity="0.42"/>
-        <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0.12"/>
+        <stop offset="0.47" stop-color="#FFFFFF" stop-opacity="0.56"/>
+        <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0.18"/>
         <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <text x="340" y="300" text-anchor="end" fill="#27466F">А</text>
+    <text x="340" y="300" text-anchor="end" fill="#1A4E56">А</text>
     <text x="340" y="300" text-anchor="end" fill="url(#heroShine)">А</text>
   </svg>
   <div class="wrap">
@@ -471,7 +472,7 @@
       <figure id="w-banner" class="g-half reveal">
         <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>баннер 1200×628</span></div>
           <div style="background: var(--milk); padding: 14px;">
-            <img src="img/banner.jpg" alt="Рекламный баннер «Как начать своё дело из дома» с фото Натальи и кнопкой «Записаться»" loading="lazy" style="border-radius: 4px; box-shadow: 0 6px 18px rgba(31, 58, 95, 0.12);">
+            <img src="img/banner.jpg" alt="Рекламный баннер «Как начать своё дело из дома» с фото Натальи и кнопкой «Записаться»" loading="lazy" style="border-radius: 4px; box-shadow: 0 6px 18px rgba(18, 63, 70, 0.12);">
           </div>
         </div>
         <figcaption><b>Баннер онлайн-встречи.</b> Ключевая фраза рукописным голосом, стикер «бесплатно» и фото в медовом кольце — читается за три секунды.</figcaption>
@@ -608,12 +609,12 @@
               <defs>
                 <linearGradient id="cardShine" class="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="540" y2="250" data-center="190" data-range="260">
                   <stop offset="0.36" stop-color="#FFFFFF" stop-opacity="0"/>
-                  <stop offset="0.47" stop-color="#FFFFFF" stop-opacity="0.42"/>
-                  <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0.12"/>
+                  <stop offset="0.47" stop-color="#FFFFFF" stop-opacity="0.56"/>
+                  <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0.18"/>
                   <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <text x="560" y="309" text-anchor="end" fill="#27466F">А</text>
+              <text x="560" y="309" text-anchor="end" fill="#1A4E56">А</text>
               <text x="560" y="309" text-anchor="end" fill="url(#cardShine)">А</text>
             </svg>
             <div class="t"><p class="n">Анжела<br>Ахметова</p><p class="s mono">дизайн и сайты</p></div>
@@ -622,7 +623,7 @@
             <svg viewBox="0 0 540 300" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
               <rect x="16" y="14" width="508" height="272" rx="10" fill="none" stroke="#E2DCD6" stroke-width="2"/>
               <line x1="16" y1="42" x2="524" y2="42" stroke="#E2DCD6" stroke-width="2"/>
-              <circle cx="34" cy="28" r="5" fill="#F6D2BC"/><circle cx="52" cy="28" r="5" fill="#E2DCD6"/><circle cx="70" cy="28" r="5" fill="#E2DCD6"/>
+              <circle cx="34" cy="28" r="5" fill="#F3DFA9"/><circle cx="52" cy="28" r="5" fill="#E2DCD6"/><circle cx="70" cy="28" r="5" fill="#E2DCD6"/>
             </svg>
             <div class="t"><p class="n">Анжела Ахметова</p><p class="p">Дизайн и сайты,<br>которым доверяют</p><div class="c mono"><div>tg&nbsp;&nbsp;@AnjelikF</div><div>tel +7 964 217-16-70</div></div></div>
           </div>
@@ -631,7 +632,7 @@
           <p>Свою визитку я собирала как для заказчика: сначала настроение — «тепло, надёжно, с заботой», потом всё остальное.</p>
           <p>Первая версия была смелой и яркой, но это была не я. Я сменила настроение, а вместе с ним и палитру.</p>
           <ul>
-            <li>Тёмно-синий — надёжность, абрикос — тепло. Пара стоит напротив друг друга на цветовом круге, поэтому живая.</li>
+            <li>Морская волна — надёжность и спокойствие, мёд — тепло. Холодный и тёплый цвет рядом, поэтому пара живая.</li>
             <li>Огромная «А» тон в тон с фоном и выборочный глянцевый лак: буква проявляется, когда визитку поворачиваешь к свету.</li>
             <li>Оборот — окно браузера: визитка как маленький сайт. И обещание вместо сухого факта.</li>
           </ul>
