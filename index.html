@@ -298,6 +298,15 @@
     .cta .wrap { padding: 0 28px; }
     .cta h2 { font-size: clamp(26px, 7.4vw, 34px); }
   }
+  /* Телефон: «А» стоит на нижнем крае под кнопками, на своём месте, а не под текстом — поэтому блик яркий */
+  @media (max-width: 860px) {
+    .hero { padding-top: 64px; padding-bottom: calc(min(74vw, 440px) * 0.757 + 16px); }
+    .hero .promise { margin-top: 26px; }
+    .hero .actions { margin-top: 30px; }
+    .hero-a { width: min(74vw, 440px); right: -8vw; bottom: -14px; opacity: 1; }
+    #heroShine stop:nth-child(2) { stop-opacity: 0.56; }
+    #heroShine stop:nth-child(3) { stop-opacity: 0.18; }
+  }
 </style>
 </head>
 <body>
