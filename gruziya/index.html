@@ -539,7 +539,7 @@ spin=spinTo=-.9;lepim();
 
 /* бокал: стекло и вино считаются лучами прямо в браузере */
 const cup=(()=>{const cv=$('glass'),G=gl3(cv,`in vec2 p;void main(){gl_Position=vec4(p,0,1);}`,
-`uniform vec2 res,tilt;uniform float lvl,yaw,tm;out vec4 o;
+`uniform vec2 res,tilt;uniform float lvl,yaw,tm;uniform vec2 film[48];out vec4 o;
 float egg(vec2 q,float r){return (length(vec2(q.x,q.y*(q.y>0.?.50:.93)))-r)*.86;}
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float body(vec3 p){vec2 q=vec2(length(p.xz),p.y);float b=max(egg(q,.66),q.y-.86);
@@ -555,12 +555,29 @@ float box(vec2 p,vec2 c,vec2 s,float b){vec2 d=abs(p-c)-s;return 1.-smoothstep(-
 vec3 env(vec3 d){float a=atan(d.x,d.z),y=d.y;vec3 c=mix(vec3(.03,.045,.12),vec3(.16,.20,.38),smoothstep(-.6,.9,y));
  c+=vec3(1.5,1.46,1.38)*box(vec2(a,y),vec2(-.98,.18),vec2(.20,.50),.05)*(1.-.7*box(vec2(a,y),vec2(-.98,.18),vec2(.012,.6),.006))*(1.-.7*box(vec2(a,y),vec2(-.98,.22),vec2(.3,.012),.008));
  c+=vec3(1.1,.80,.46)*box(vec2(a,y),vec2(1.32,.10),vec2(.07,.55),.05);c+=vec3(.55,.62,.85)*box(vec2(a,y),vec2(2.7,.3),vec2(.35,.35),.15);return c;}
+/* следы вина на стекле: x сколько плёнки, y блик. film[i]: докуда поднялась волна и сколько секунд назад */
+float h11(float n){return fract(sin(n*12.9898+4.1)*43758.5453);}
+vec2 legs(vec3 p){if(p.y>.84||p.y<-.5)return vec2(0);float s=lvl+dot(tilt,p.xz),a=fract(atan(p.z,p.x)/6.28318+1.),k=a*48.;int i=int(k)%48;vec2 F=mix(film[i],film[(i+1)%48],smoothstep(0.,1.,fract(k)));
+ float hi=F.x+.010*sin(a*44.)+.006*sin(a*107.+2.),g=F.y,y=p.y;if(y<s-.002||y>hi+.02||g>13.)return vec2(0);
+ float q=a*30.,c=floor(q),n=h11(c),m=h11(c+71.),x0=fract(q)-.5-.46*(n-.5),x=x0/(.10+.15*m);
+ float arch=smoothstep(.02,.60,abs(x0)),dry=smoothstep(0.,.5,g);
+ float top=hi-(.016+.030*n)*min(g,7.)*arch*.8-.006*g;               /* край плёнки сползает арочками */
+ float sheet=smoothstep(top+.014,top-.014,y)*(.34*exp(-g*.50)+.17*exp(-g*.13));
+ float rim=exp(-pow((y-top)/.012,2.))*.34*exp(-g*.13)*dry;
+ float len=max(0.,g-.3-n*1.6)*(.022+.075*m*m),head=top-.012-len;    /* ножка ползёт вниз, у каждой своя скорость */
+ float w=.72+.28*smoothstep(head+.10,head,y)+.35*exp(-pow((y-head-.012)/.020,2.)),e=x/w;
+ float in1=exp(-e*e*1.9)*smoothstep(head-.016,head+.010,y)*smoothstep(top+.016,top-.016,y)*step(.16,m)*smoothstep(.0,.05,len);
+ float life=exp(-g*.13),leg=in1*(.40+.22*m)*life;
+ float spec=in1*life*exp(-pow((e+.45)/.22,2.))*(.35+.65*exp(-pow((y-head-.014)/.022,2.)))+rim*.22;
+ leg=1.-(1.-sheet)*(1.-leg)*(1.-rim*.8);sheet=0.;rim=0.;leg*=smoothstep(13.,8.5,g);spec*=smoothstep(13.,8.5,g);
+ float near=smoothstep(s-.002,s+.012,y);
+ return vec2(max(max(sheet,rim),leg),spec)*near;}
 void main(){vec2 uv=(gl_FragCoord.xy*2.-res)/res.y;float cy=cos(yaw),sy=sin(yaw);
  vec3 ro=vec3(0,.62,6.4),ta=vec3(0,-.42,0),f=normalize(ta-ro),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f);vec3 rd=normalize(f*4.55+uv.x*r+uv.y*u);
  vec3 col=vec3(0);float al=0.,t=4.6,d=0.;bool hit=false;float md=9.;
  for(int i=0;i<90;i++){d=glass(ro+rd*t);md=min(md,d);if(d<.0008){hit=true;break;}t+=d*.9;if(t>8.4)break;}
- vec3 refl=vec3(0);float ra=0.;
- if(hit){vec3 p=ro+rd*t,n=gn(p);if(dot(n,rd)>0.)n=-n;float c=clamp(-dot(n,rd),0.,1.),fr=.045+.955*pow(1.-c,4.);refl+=env(reflect(rd,n))*(fr*.95+.035);ra=max(ra,fr*.34);
+ vec3 refl=vec3(0);float ra=0.;vec2 fr1=vec2(0),fr2=vec2(0);
+ if(hit){vec3 p=ro+rd*t,n=gn(p);if(length(p.xz)>.25)fr1=legs(p);if(dot(n,rd)>0.)n=-n;float c=clamp(-dot(n,rd),0.,1.),fr=.045+.955*pow(1.-c,4.);refl+=env(reflect(rd,n))*(fr*.95+.035);ra=max(ra,fr*.34);
   vec3 b=refract(rd,n,.72);refl+=env(b)*pow(1.-c,2.)*.16;}
  float tw=4.6;bool w=false;for(int i=0;i<70;i++){d=wine(ro+rd*tw);if(d<.001){w=true;break;}tw+=d*.92;if(tw>8.2)break;}
  if(w){vec3 p=ro+rd*tw,n=wn(p);float s=.03;for(int i=0;i<26;i++){float e=-wine(p+rd*s);if(e<.0015&&i>1)break;s+=max(e,.012);if(s>1.6)break;}
@@ -571,23 +588,28 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-res)/res.y;float cy=cos(yaw),sy=sin(yaw)
   col=wc;al=.975;}
  /* дальняя стенка */
  if(!w){float t2=max(t,5.)+.12;bool h2=false;for(int i=0;i<60;i++){d=glass(ro+rd*t2);if(d<.0008&&t2>t+.1){h2=true;break;}t2+=max(d*.9,.004);if(t2>8.2)break;}
-  if(hit&&h2&&t2>t+.2){vec3 p=ro+rd*t2,n=gn(p);if(dot(n,rd)>0.)n=-n;float c=clamp(-dot(n,rd),0.,1.),fr=.04+.96*pow(1.-c,4.);refl+=env(reflect(rd,n))*fr*.5;ra=max(ra,fr*.2);}}
+  if(hit&&h2&&t2>t+.2){vec3 p=ro+rd*t2,n=gn(p);fr2=legs(p)*.6;if(dot(n,rd)>0.)n=-n;float c=clamp(-dot(n,rd),0.,1.),fr=.04+.96*pow(1.-c,4.);refl+=env(reflect(rd,n))*fr*.5;ra=max(ra,fr*.2);}}
  float edge=hit?1.:1.-smoothstep(.0,.006,md);if(!hit&&edge>0.)refl+=vec3(.35,.40,.55)*edge*.5;
  float A=clamp(al+ra*(1.-al),0.,1.);vec3 C=col*al+vec3(.72,.76,.88)*ra*(1.-al)*.42+refl;C=C/(1.+max(vec3(0),C-.85)*.55);
+ for(int i=0;i<2;i++){vec2 v=i==0?fr2:fr1;C=mix(C,vec3(.47,.025,.075),v.x);A+=(1.-A)*v.x;C+=vec3(1.,.80,.78)*v.y*.26;A=max(A,v.y*.3);}
  /* тень и отсвет вина на столе */
  if(!hit&&!w){float k=(-1.68-ro.y)/rd.y;vec3 g=ro+rd*k;float sh=exp(-pow(length((g.xz-vec2(.22,.0))*vec2(1.,1.))/.62,2.))*.50;vec2 z=(g.xz-vec2(.62,-.05))*vec2(1.5,2.3);float ca=exp(-dot(z,z)*3.)*smoothstep(-.6,.1,lvl);
   vec2 qe=gl_FragCoord.xy/res;float ed=smoothstep(0.,.16,qe.x)*smoothstep(1.,.80,qe.x)*smoothstep(0.,.05,qe.y);C=vec3(.42,.03,.07)*ca*.55*ed;A=clamp((sh+ca*.3)*ed,0.,1.);}
  o=vec4(C,A);}`);
  if(!G){cv.hidden=true;$('flat').removeAttribute('hidden');return{pour(){},push(){}}}
  $('flat').remove();const g=G.g,b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(G.p,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ const N=48,fl=new Float32Array(N*2).fill(-9);for(let i=0;i<N;i++)fl[i*2+1]=99;
+ let wet=0;
  let L=-.66,to=.14,x=0,z=0,vx=0,vz=0,yaw=0,wait=0;
  const go=loop(cv,(t,dt)=>{const[w,h]=fit(cv,1.5);wait-=dt;if(wait<=0)L+=(to-L)*Math.min(1,dt*2.4);if(calm)L=to;
-  for(let i=0;i<2;i++){const q=dt/2;vx+=(-x*70-vx*2.1)*q;vz+=(-z*70-vz*2.1)*q;x+=vx*q;z+=vz*q}x=clamp(x,-.42,.42);z=clamp(z,-.42,.42);
-  g.viewport(0,0,w,h);g.uniform2f(G.u('res'),w,h);g.uniform2f(G.u('tilt'),x,z);g.uniform1f(G.u('lvl'),L);g.uniform1f(G.u('tm'),t);g.uniform1f(G.u('yaw'),yaw);g.drawArrays(g.TRIANGLES,0,3);
-  return!calm&&(Math.abs(to-L)>.002||Math.abs(x)+Math.abs(z)+(Math.abs(vx)+Math.abs(vz))*.1>.002)});
+  for(let i=0;i<2;i++){const q=dt/2;vx+=(-x*70-vx*2.1)*q;vz+=(-z*70-vz*2.1)*q;x+=vx*q;z+=vz*q}x=clamp(x,-.46,.46);z=clamp(z,-.46,.46);
+  /* где волна намочила стекло: запоминаем высоту и время */
+  wet=0;for(let i=0;i<N;i++){const a=i/N*Math.PI*2,y=L+.62*(x*Math.cos(a)+z*Math.sin(a)),k=i*2;if(y>=fl[k]-.003||fl[k+1]>13){fl[k]=y;fl[k+1]=0}else{fl[k+1]+=dt;if(fl[k]-y>.012)wet=1}}
+  g.viewport(0,0,w,h);g.uniform2f(G.u('res'),w,h);g.uniform2f(G.u('tilt'),x,z);g.uniform2fv(G.u('film[0]'),fl);g.uniform1f(G.u('lvl'),L);g.uniform1f(G.u('tm'),t);g.uniform1f(G.u('yaw'),yaw);g.drawArrays(g.TRIANGLES,0,3);
+  return!calm&&(wet||Math.abs(to-L)>.002||Math.abs(x)+Math.abs(z)+(Math.abs(vx)+Math.abs(vz))*.1>.002)});
  const push=(a,c)=>{if(calm)return;vx+=a;vz+=c;go()};let px=null;
- cv.parentNode.onpointermove=e=>{if(px!=null)push(clamp((e.clientX-px)*.022,-.5,.5),clamp(e.movementY*.012,-.3,.3));px=e.clientX};cv.parentNode.onpointerleave=()=>px=null;cv.onclick=()=>push(2.6,1.2);
- return{pour(){L=Math.min(L,-.38);wait=.05;push(2.1,.9);go()},push}})();
+ cv.parentNode.onpointermove=e=>{if(px!=null)push(clamp((e.clientX-px)*.022,-.5,.5),clamp(e.movementY*.012,-.3,.3));px=e.clientX};cv.parentNode.onpointerleave=()=>px=null;const swirl=k=>{push(3.5*k,0);setTimeout(()=>push(0,3.5*k),185);setTimeout(()=>push(-2.2*k,0),375);setTimeout(()=>push(0,-2.0*k),560)};cv.onclick=()=>swirl(1);
+ return{pour(){L=Math.min(L,-.38);wait=.05;swirl(.8);go()},push}})();
 
 /* дорога */
 const RD=[['Тбилиси','около 450 м','Выезжаем после завтрака. Термос с чаем уже в машине.','img/tbilisi.jpg','Крыши Тбилиси на закате'],['Ананури','первая остановка','Старая крепость над голубой водой. Выходим размяться и фотографировать.','img/road-ananuri.jpg','Крепость Ананури над водохранилищем'],['Гудаури','чуть выше 2000 м','Зимой здесь катаются на лыжах, а летом летают на парапланах.','img/road-gudauri.jpg','Гудаури зимой на фоне гор'],['Панорама','остановка ради вида','Золотые склоны, ущелье и облака у самых вершин. Крестовый перевал, почти 2400 метров, совсем рядом.','img/road-panorama.jpg','Горная долина и дорога по пути в Казбеги'],['Казбеги','около 1740 м','Приехали! Заселяемся и идём туда, где пахнет хинкали.','img/road-kazbegi.jpg','Дорога и Гергетская церковь над Степанцминдой'],['Гергети','около 2170 м','Церковь на горе, облака ниже вас и очень тихо.','img/road-gergeti.jpg','Гергетская церковь на зелёном хребте']];
